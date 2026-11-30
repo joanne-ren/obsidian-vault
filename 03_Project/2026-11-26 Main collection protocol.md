@@ -8,8 +8,6 @@ status: first run live
 
 # Main collection protocol
 
-Related: [[2026-11-20 Meeting]], [[2026-11-19 AI购物pilot小结]], [[AI购物数据集 - 采集方法 methods]]
-
 ## Aim
 Track, over time, which brands an AI assistant recommends when a consumer asks it for a product, across four markets and four everyday categories.
 
