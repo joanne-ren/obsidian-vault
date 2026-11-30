@@ -176,7 +176,9 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 - Pages built by JavaScript (e.g. dm.de product pages) are opened in a headless browser; PDFs are read as text.
 - robots.txt is respected. Tracking parameters (utm_, mi_ ...) are removed from URLs for de-duplication; the raw data keep the original URLs.
 
-**Coverage (first run on GitHub, 97 cited pages, 2026-11-27).** 80 archived with text (61 plain HTML, 12 via browser, 7 PDFs); 1 disallowed by robots.txt; 16 not available: 13 blocked by the site (HTTP 403; e.g. carrefour.fr, intermarche.com, sainsburys.co.uk, mayoclinic.org; some of these block cloud servers only, as a test from a home connection reached 85 of 97), 2 no longer online (404), 1 without text. Blocked pages remain identifiable by URL and title in `sources.csv`.
+- Each fetch is classified (`outcome`, added 2026-11-30): ok, bot_block, cookie_page, no_text, dead_link, refused, robots_disallowed, error (definitions in `archive/README.md`). Anti-bot pages are recorded, not worked around.
+
+**Coverage (audit 2026-11-30, 249 cited pages).** 187 archived with the page's own text (75%). Not archived: 29 refused by the site (HTTP 403 and similar; e.g. carrefour.fr 8, intermarche.com, dove.com, sainsburys.co.uk, mayoclinic.org; several block cloud servers only); 14 anti-bot pages served with HTTP 200 (all boots.com, Incapsula), which counted as archived before the audit; 5 cookie notices only (medicines.org.uk SmPC pages; the browser retry did not help); 5 disallowed by robots.txt (e.g. target.com); 4 without text (rossmann.de product pages, a scanned FDA PDF). 5 cited pages did not exist at the time of citing (HTTP 404, e.g. eucerin.de, philipkingsley.co.uk; confirmed from a home connection). All five were among the pages the search tool returned, so the search index holds outdated pages and ChatGPT cites them (about 2% of cited pages); the model did not invent these URLs. Pages archived later than two minutes after citing are only those cited before the archive started (2026-11-26/27, backfilled on 11-27). Non-archived pages remain identifiable by URL and title in `sources.csv`.
 
 **Storage.** `archive/pages/<YYYY-MM>/*.jsonl.gz` and `archive/index.csv` in the repository; about 4 KB per page, roughly 150 to 200 MB a year. No API cost; GitHub Actions time only.
 
@@ -197,12 +199,36 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 - Outcome measures for the analysis (supported by literature), given that W3 lists more brands than W1. On hold.
 
 
-能回答的实质问题： 对具体购物需求，哪些品牌进入 AI 给出的候选范围，哪些成为首选？这些推荐在不同国家、问法和日期间有多大差异？；如果**加上按市场、品类、品牌、时间汇总的 household purchase data，就能回答：AI 推荐的品牌分布和真实购买有什么关系？AI 更常推荐什么样的品牌？推荐变化能否预测之后的购买份额变化？**
+## 1. AI 把哪些品牌放进消费者的选择范围？
 
-**AI 购物建议依赖什么网络信息，又如何把这些信息转化成品牌推荐？这套信息来源在不同市场里是否贴近当地消费者和企业？**
-- 搜索结果主要来自哪些网站：独立测评、零售商、品牌官网，还是其他来源？
-- 检索到的页面里，哪些会进入答案引用？哪些品牌或来源更容易被带进最终建议？
-- 不同国家的建议是否引用当地网页，还是反复依赖少数国际性来源？
-- 同一品牌被推荐时，答案引用的网页是在提供测评、价格和产品信息，还是主要是品牌自己的宣传？
-有个数据边界：方案里网页正文存档主要针对**答案引用过的网页**，未引用的检索结果不一定有完整正文。所以我们可以先分析检索与引用的差别、来源类型和品牌推荐之间的对应关系；但若要判断网页内容是否准确、是否偏向某类产品，还需要逐步核查被引用页面。
-你查看一下我们收集的网页archive准确吗
+our collected data only
+
+- 哪些品牌会被提及，哪些成为首选？
+- 品牌排序和候选数量如何变化？
+- 推荐在不同国家、问法和日期间有多大差异？
+
+这能建立一个具体基线：面对标准化的购物问题，AI 实际递给消费者哪些选择。这里的“消费者选择范围”指模型给出的候选品牌，不代表消费者真的看到了、考虑了或购买了它们。
+
+## 2. 这些推荐和网页信息之间是什么关系？
+
+our collected data only
+
+**搜索检索到哪些网页 → 哪些网页被引用 → 答案推荐了哪些品牌**
+
+可以分别分析：
+
+- 检索结果和引用结果来自哪些来源类型：测评网站、零售商、品牌官网等；
+- 不同市场引用的是当地来源，还是相似的一批国际来源；
+- 被引用页面里出现的品牌，是否也出现在推荐中；
+- 哪些来源或品牌更常和“首选”一起出现。
+
+这一步有机会解释推荐背后的**信息环境**。未被引用的检索结果未必有完整网页正文。
+
+## 3. AI 推荐和家庭实际购买有什么关系？
+
+our collected data + sales data
+
+- AI 推荐份额和实际购买份额关系；（实际购买不等于“最佳选择”。家庭购买还受预算、促销、库存和习惯影响，所以与购买数据吻合，可以说明建议贴近现实市场选择，但不能单独证明建议更省钱或更适合家庭。）
+- 哪些品牌被 AI 相对突出或低估；
+- AI 推荐份额的变化，是否与之后的购买份额变化相关。（需要对齐时间，并处理价格、促销、季节、供货等因素。即使有预测关系，也不等于 AI 推荐造成了购买变化。）
+
