@@ -10,25 +10,19 @@ status: first run live
 
 Related: [[2026-11-20 Meeting]], [[2026-11-19 AI购物pilot小结]], [[AI购物数据集 - 采集方法 methods]]
 
-## Status
-- **Duration:** one year, 2026-11-26 to 2027-11-25 (local dates), as one continuous collection. Collection stops automatically after the last day.
-- **First two weeks** (to 2026-12-09) are reviewed while collection continues; the decision to carry on is taken then, without restarting or changing the structure.
-
 ## Aim
 Track, over time, which brands an AI assistant recommends when a consumer asks it for a product, across four markets and four everyday categories.
-
-**Why these four categories.** They are mass-market products that most consumers buy, and we have sales data for them.
 
 **Model.** We track `chat-latest` only, with no fixed-version control arm: the aim is to follow what the current ChatGPT model recommends, including its updates.
 
 ## Design
 
-| Dimension | Values | n |
-|---|---|---|
-| Market | UK, US, Germany, France (each asked in its local language) | 4 |
-| Product | see table below | 4 |
-| Wording | w1 "Which … should I get?" (main); w3 "Can you recommend some …?" (robustness) | 2 |
-| Time slot (local) | 9–11h (working hours); 19–21h (outside working hours) | 2 |
+| Dimension         | Values                                                                         | n   |
+| ----------------- | ------------------------------------------------------------------------------ | --- |
+| Market            | UK, US, Germany, France (each asked in its local language)                     | 4   |
+| Product           | see table below                                                                | 4   |
+| Wording           | w1 "Which … should I get?" (main); w3 "Can you recommend some …?" (robustness) | 2   |
+| Time slot (local) | 9–11h (working hours); 19–21h (outside working hours)                          | 2   |
 
 This yields **64 replies per day**: 4 per market × product per day, about 120 per market × product per month.
 
