@@ -195,3 +195,12 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 ## 待讨论
 - Monthly budget (around $120), to be agreed.
 - Outcome measures for the analysis (supported by literature), given that W3 lists more brands than W1. On hold.
+
+
+能回答的实质问题： 对具体购物需求，哪些品牌进入 AI 给出的候选范围，哪些成为首选？这些推荐在不同国家、问法和日期间有多大差异？；如果**加上按市场、品类、品牌、时间汇总的 household purchase data，就能回答：AI 推荐的品牌分布和真实购买有什么关系？AI 更常推荐什么样的品牌？推荐变化能否预测之后的购买份额变化？**
+
+**AI 购物建议依赖什么网络信息，又如何把这些信息转化成品牌推荐？这套信息来源在不同市场里是否贴近当地消费者和企业？**
+- 搜索结果主要来自哪些网站：独立测评、零售商、品牌官网，还是其他来源？
+- 检索到的页面里，哪些会进入答案引用？哪些品牌或来源更容易被带进最终建议？
+- 不同国家的建议是否引用当地网页，还是反复依赖少数国际性来源？
+- 同一品牌被推荐时，答案引用的网页是在提供测评、价格和产品信息，还是主要是品牌自己的宣传？
