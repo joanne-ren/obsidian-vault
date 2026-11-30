@@ -13,6 +13,8 @@ Related: [[2026-11-20 Meeting]], [[2026-11-19 AI购物pilot小结]], [[AI购物�
 ## Aim
 Track, over time, which brands an AI assistant recommends when a consumer asks it for a product, across four markets and four everyday categories.
 
+---
+
 ## Research questions
 
 ### 1. Which brands does AI put in front of the consumer?
@@ -52,6 +54,8 @@ The position of each citation in the reply is logged, so a source can be linked 
 - whether changes in AI recommendation share are related to later changes in purchase share. (This requires aligning time periods and accounting for price, promotions, season and supply. Even a predictive relationship would not show that AI recommendations caused the change in purchases.)
 
 Note: as for RQ1, `chat-latest` has no fixed-version control, so the timing between changes in recommendations and changes in purchases can be confounded by model updates. The analysis design will be decided once the sales data are settled.
+
+---
 
 ## Design
 
@@ -101,6 +105,8 @@ Wording rule: within a wording, the same frame for every product; within a produ
 - **Stateless calls.** Each call is independent (`store=False`), with no memory or context.
 - **What we log.** Every raw response, its sources, token usage, local collection time and whether the slot was collected on time.
 
+---
+
 ## Measures and coding
 
 ### Brand coding
@@ -140,6 +146,8 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 - "Tough stuck-on food" is also common advertising language in the category (e.g. on Cascade and Finish packs). Brands whose own marketing uses this language may be favoured (cf. Malthouse, Lee & Yang 2026).
 - Outcome measures: to be decided (see Open items).
 
+---
+
 ## Data quality and deviations
 
 ### Deviations log
@@ -149,6 +157,8 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 
 ### Cited-page archive: coverage audit (2026-11-30)
 **Coverage (audit 2026-11-30, 249 cited pages).** 187 archived with the page's own text (75%). Not archived: 29 refused by the site (HTTP 403 and similar; e.g. carrefour.fr 8, intermarche.com, dove.com, sainsburys.co.uk, mayoclinic.org; several block cloud servers only); 14 anti-bot pages served with HTTP 200 (all boots.com, Incapsula), which counted as archived before the audit; 5 cookie notices only (medicines.org.uk SmPC pages; the browser retry did not help); 5 disallowed by robots.txt (e.g. target.com); 4 without text (rossmann.de product pages, a scanned FDA PDF). 5 cited pages did not exist at the time of citing (HTTP 404, e.g. eucerin.de, philipkingsley.co.uk; confirmed from a home connection). All five were among the pages the search tool returned, so the search index holds outdated pages and ChatGPT cites them (about 2% of cited pages); the model did not invent these URLs. Pages archived later than two minutes after citing are only those cited before the archive started (2026-11-26/27, backfilled on 11-27). Non-archived pages remain identifiable by URL and title in `sources.csv`.
+
+---
 
 ## Operations
 
@@ -211,10 +221,14 @@ Everything runs in the cloud; no local computer is needed for collection or codi
 - What to do when something goes wrong: `docs/RUNBOOK.md` in the repository (in Chinese).
 - Context for any new Claude session: `CLAUDE.md` in the repository.
 
+---
+
 ## Open items
 - Monthly budget (around $120), to be agreed.
 - Outcome measures for the analysis (supported by literature), given that W3 lists more brands than W1. On hold.
 - RQ3 analysis design and sales-data coverage (countries, categories, time grain): to discuss once sales data are available.
+
+---
 
 ## Appendix
 
