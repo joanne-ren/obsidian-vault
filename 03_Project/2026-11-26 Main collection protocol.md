@@ -55,7 +55,6 @@ Wording rule: within a wording, the same frame for every product; within a produ
 Notes for analysis:
 - "Tough stuck-on food" is also common advertising language in the category (e.g. on Cascade and Finish packs). Brands whose own marketing uses this language may be favoured (cf. Malthouse, Lee & Yang 2026).
 - W3 asks for "some" products and its replies list more brands (often 4 to 6, against 1 to 3 for W1; test run 2026-11-26). Mention rates are therefore not directly comparable across the two wordings; rank-based measures are.
-- Dishwashing liquid ("gentle on hands") was replaced by dishwasher tablets on 2026-11-26, before any data were collected.
 
 ## Setup
 - **Model.** `chat-latest`, OpenAI's alias for the Instant model currently serving ChatGPT. The returned model name and token use are logged on every reply.
@@ -65,37 +64,37 @@ Notes for analysis:
 - **What we log.** Every raw response, its sources, token usage, local collection time and whether the slot was collected on time.
 
 ## Cost
-At about $0.06 per reply: about $3.9 a day, $117 a month, about $1,430 over one year (about 23,400 replies). In the test run (2026-11-26) the two new products used about as many tokens per reply as the pilot products (9,000 to 11,600). First two weeks (about 870 replies): about $53; $100 credit added. Monthly budget (around $120) to be agreed and set later.
+At about $0.06 per reply: about $3.9 a day, $117 a month, about $1,430 over one year (about 23,400 replies).
 
 ## Operations
 - **Credit.** Prepaid credit for the first run, without auto-recharge. The collector stops at the first billing error or invalid API key, switches its schedule off and sends an email.
 - **API key.** New key created on 2026-11-26, valid for 365 days; renew before November 2027.
 - **Health check.** A daily automatic check of the previous day's replies against the 64 expected, with a notification when replies are missing or failed.
 - **Trigger.** cron-job.org runs three jobs at 09:05 and 19:05 local time (Europe/London; Europe/Paris for Germany and France; America/New_York). GitHub's own schedule runs as a backup.
-- **Weekends.** Both slots also run on weekends; how weekend days are treated is an analysis decision.
+- **Weekends.** Both slots also run on weekends.
 - **Time zones.** Slots follow each market's local time, including the daylight-saving changes in March 2027 (US 14 March, EU 28 March).
 
 ## Infrastructure and storage
 Everything runs in the cloud; no local computer is needed for collection or coding. A new computer only needs `git clone` of the repository for local analysis.
 
 ### Components
-| Component | Where | What it does |
-|---|---|---|
-| Trigger | cron-job.org, 3 jobs | 09:05 and 19:05 local time in Europe/London, Europe/Paris (Germany and France) and America/New_York; each calls the GitHub workflow `collect` with `mode=auto` |
-| Backup trigger | GitHub Actions schedule | Runs `collect` at :45 in the UTC hours that cover both slots in winter and summer time; finds nothing to do when a slot is already collected |
-| Collector | GitHub Actions, workflow `collect` (`collect.py`) | Asks the 32 questions that are due for the open slot, saves the replies and commits them to the repository |
+| Component          | Where                                                                                                                                                                                            | What it does                                                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trigger            | cron-job.org, 3 jobs                                                                                                                                                                             | 09:05 and 19:05 local time in Europe/London, Europe/Paris (Germany and France) and America/New_York; each calls the GitHub workflow `collect` with `mode=auto`                                           |
+| Backup trigger     | GitHub Actions schedule                                                                                                                                                                          | Runs `collect` at :45 in the UTC hours that cover both slots in winter and summer time; finds nothing to do when a slot is already collected                                                             |
+| Collector          | GitHub Actions, workflow `collect` (`collect.py`)                                                                                                                                                | Asks the 32 questions that are due for the open slot, saves the replies and commits them to the repository                                                                                               |
 | Daily health check | GitHub Actions, workflow `health` (`health.py`), triggered only by a 4th cron-job.org job at 07:30 Europe/Amsterdam (GitHub's own schedule was removed on 2026-11-27 after it ran 10 hours late) | Checks the previous local day (64 replies expected), errors, model name changes and whether `collect` is still enabled; on a problem opens the GitHub issue "Collection health check" and sends an email |
-| Page archive | GitHub Actions, workflow `archive` (`archive/archive_pages.py`), after every `collect` run | Fetches the web pages the new replies cite and saves their text (see Cited-page archive) |
-| Brand coding | Claude Code scheduled cloud task "ai-shopping weekly brand coding", Mondays 05:00 UTC | Builds the monthly tables, codes the new replies with Sonnet subagents, checks them and commits the results |
-| Code and data | GitHub repository `joanne-ren/ai-shopping-pilot` (private), branch `main` | Single place for code, raw data, tables and coding output |
+| Page archive       | GitHub Actions, workflow `archive` (`archive/archive_pages.py`), after every `collect` run                                                                                                       | Fetches the web pages the new replies cite and saves their text (see Cited-page archive)                                                                                                                 |
+| Brand coding       | Claude Code scheduled cloud task "ai-shopping weekly brand coding", Mondays 05:00 UTC                                                                                                            | Builds the monthly tables, codes the new replies with Sonnet subagents, checks them and commits the results                                                                                              |
+| Code and data      | GitHub repository `joanne-ren/ai-shopping-pilot` (private), branch `main`                                                                                                                        | Single place for code, raw data, tables and coding output                                                                                                                                                |
 
 ### Accounts and credentials
-| Item | Stored in | Expires |
-|---|---|---|
-| OpenAI API key | GitHub repository secret `OPENAI_API_KEY` | About 2027-11-26 (365 days); renew before |
-| OpenAI credit | OpenAI account (Launch tier) | $100 prepaid on 2026-11-26, enough for about three weeks |
-| GitHub token `cron-job-trigger` | cron-job.org request header | No expiry date |
-| Claude subscription | Claude account, connected to GitHub as `joanne-ren` | Used by the weekly coding task; no API cost |
+| Item                            | Stored in                                           | Expires                                     |
+| ------------------------------- | --------------------------------------------------- | ------------------------------------------- |
+| OpenAI API key                  | GitHub repository secret `OPENAI_API_KEY`           | About 2027-11-26 (365 days); renew before   |
+| OpenAI credit                   | OpenAI account (Launch tier)                        |                                             |
+| GitHub token `cron-job-trigger` | cron-job.org request header                         | No expiry date                              |
+| Claude subscription             | Claude account, connected to GitHub as `joanne-ren` | Used by the weekly coding task; no API cost |
 
 ### Repository layout
 ```
@@ -134,7 +133,8 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 - **sources.csv:** reply id, url, domain, title, retrieved by search, cited in answer, number of citations.
 - **mentions.csv:** reply id, market, product, order, brand (canonical), brand as coded, product name, role (recommended / negative / neutral), own label of, explicit top pick, quote, asks questions, coded by.
 
-### Weekly rhythm
+### Weekly jobs
+
 | When (UTC) | What |
 |---|---|
 | Daily, 2 slots per market | Collection (64 replies a day) |
@@ -151,6 +151,11 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 - What to do when something goes wrong: `docs/RUNBOOK.md` in the repository (in Chinese).
 - Context for any new Claude session: `CLAUDE.md` in the repository.
 
+
+
+
+
+
 ### Pre-launch checklist (from the code review, 2026-11-26)
 - [x] Rewrite the collector for the new design; remove the pilot end date.
 - [x] cron-job.org: three jobs in local time zones, sending `mode=auto`, failure notifications on; access token limited to this repo (no expiry date).
@@ -163,9 +168,8 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 - [ ] OpenAI account: monthly budget (around $120) and auto-recharge, before the $100 credit runs out (about three weeks after launch).
 
 ## Cited-page archive
-**Why.** The web pages that ChatGPT cites change over time; a page opened months later may no longer be the version the model read. To study what the cited pages have in common (cf. Aggarwal et al. 2024, GEO: statistics, quotations, sources), we keep a copy of each cited page from the time it was cited.
+The web pages that ChatGPT cites change over time; a page opened months later may no longer be the version the model read. To study what the cited pages have in common (cf. Aggarwal et al. 2024, GEO: statistics, quotations, sources), we keep a copy of each cited page from the time it was cited.
 
-**What.**
 - After every collection run, the workflow `archive` fetches the pages cited in the new replies (`url_citation` in the answer text). Pages only retrieved by search, not cited, are not archived (about 27 per reply against 1 to 3 cited).
 - A page is fetched when first cited, and again when it is cited again more than 7 days after its last fetch, so that changes over time are captured.
 - Saved per fetch: the main text as Markdown (headings, lists, tables), title, meta description, structured data (JSON-LD, e.g. product ratings and prices), HTTP status, final URL, fetch time and a hash of the HTML (to detect changes).
@@ -191,4 +195,3 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 ## 待讨论
 - Monthly budget (around $120), to be agreed.
 - Outcome measures for the analysis (supported by literature), given that W3 lists more brands than W1. On hold.
-- How to treat weekend days in the analysis.
