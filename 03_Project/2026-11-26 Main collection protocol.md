@@ -189,6 +189,15 @@ The web pages that ChatGPT cites change over time; a page opened months later ma
 - All names are kept: `mentions.csv` stores the verbatim quote, the product name and the brand as coded, next to a unified `brand` column (umbrella level, e.g. Elvive/Elseve -> L'Oréal) used for counting. The brand level for analysis (umbrella brand or product line) will follow the level of our sales data; it can be changed later without recoding.
 - Runs on the subscription account; no API cost.
 
+## Website-type coding of sources
+Decided 2026-11-30. Every website (domain) that the search retrieved or that a reply cited gets one type, so that retrieval and citation can be compared by type of source.
+
+- **Unit:** the domain as a whole, not the single page (a page-type layer for cited pages, using the archived text, can be added later).
+- **Categories (9):** brand_owned (with the brand), retailer (incl. pharmacies, B2B wholesalers, price comparison), consumer_org (independent testing and consumer organisations), review_media (magazines, review and ranking sites, incl. commercial "test" sites named like institutes), news, health_medical, social_ugc, reference_academic, other (file hosts and CDNs without visible owner, mirrors, law firms, press wires, industry associations). Finer than the brand / earned / social split used in GEO work, so they can be merged later; definitions and borderline rules in `coding/DOMAIN_INSTRUCTIONS.md`.
+- **Initial set:** the 433 domains of week 2026-W48, classified by Claude (Opus) on 2026-11-30 from example URLs and titles, approved by Joanne as a draft. Stored in `coding/domains.csv`; analyses join it to `tables_main/*/sources.csv` on the domain.
+- **New domains:** classified each Monday in the same cloud task as the brands (Sonnet subagents), status "new" until reviewed.
+- **First week (descriptive only):** social_ugc made up 18% of retrievals and 0% of citations (reddit.com 595 retrievals, 0 citations; youtube.com 399, 1); brand_owned 7% of retrievals but 16% of citations; consumer_org 15% and 27%. Cited types differ by product: health_medical for anti-dandruff shampoo (55%), consumer_org for laundry detergent (77%), retailer for conditioner (74%), consumer_org and review_media for dishwasher tablets.
+
 ## Deviations log
 - 2026-11-26: Dishwashing liquid ("gentle on hands") replaced by dishwasher tablets ("tough stuck-on food") before any data were collected.
 - 2026-11-26: The stored API key had expired; replaced before launch.
