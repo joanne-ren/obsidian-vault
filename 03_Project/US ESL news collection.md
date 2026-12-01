@@ -8,10 +8,8 @@ source: "/Users/jiayuanren/Downloads/us_esl_timeline.md"
 
 # US ESL news collection
 
-> Last updated: 2026-12-01.
-> Entries are in chronological order. [Inferred] marks a date reconstructed from context rather than stated in the source; [To verify] marks an incomplete entry. Statements attributed to sources are paraphrased from Chinese notes, not verbatim quotations; check the wording against the original before citing.
 
-Electronic shelf labels (ESL) appear, at first glance, to be a mature technology: European grocers have used them at scale for years. Yet in the US, adoption has long lagged behind the debate. The timeline below traces how ESL moved from (i) a decade of discussion, through (ii) a handful of large contracts, to (iii) a rapid rollout that now meets organised legislative and labour resistance.
+European grocers have used Electronic shelf labels (ESL) at scale for years. Yet in the US, adoption has long lagged behind the debate. The timeline below traces how ESL moved from (i) a decade of discussion, through (ii) a period in which signs look more positive, to (iii) a rollout that now meets organised legislative and labour resistance.
 
 ---
 
@@ -47,7 +45,7 @@ In sum, the case for ESL was well rehearsed by 2019; deployment was not.
 
 ---
 
-## 2. The first large contract: Best Buy (2019–2021)
+## 2. Signs look more positive (2019–2022)
 
 ### December 2019 and February 2020 | Best Buy × Pricer
 - Best Buy agreed to install Pricer's ESL system in nearly **680** US stores during 2020, for a total of about **USD 92.5 million**.
@@ -60,17 +58,13 @@ In sum, the case for ESL was well rehearsed by 2019; deployment was not.
 - Valued at **SEK 107 million**, booked as Pricer Q4 2020 order intake.
 - Delivery to start in Q2 2021 and finish by end-2021.
 
----
-
-## 3. The inflation period (2022)
-
 ### 2022 | *The Wall Street Journal*: retailers update shelf prices faster
 - Consumers want steadier prices.
 - Retailers attribute price changes to rising production, labour and transport costs, and to persistent COVID-related shortages.
 
 ---
 
-## 4. Acceleration and controversy (2024–2025)
+## 3. Acceleration and controversy (2024–2025)
 
 ### Mid-2024 | Walmart announcement
 - Walmart will deploy digital shelf labels (DSL, Walmart's term for ESL) in **2,300** US stores by 2026.
@@ -79,7 +73,7 @@ In sum, the case for ESL was well rehearsed by 2019; deployment was not.
 ### 2025 | DMNEWS
 - More retailers are adopting ESL to raise efficiency and sales and to give customers more information.
 
-### 2025 | Relex Solutions [To verify: outlet and date]
+### 2025 | Relex Solutions
 - Relex is a technology firm that provides demand forecasting to retailers.
 - Amanda Oren, VP of Grocery Strategy for North America: only about **5–10%** of US supermarkets use ESL, against as much as **80%** in Europe.
 
@@ -109,7 +103,7 @@ The same technology that lets Albert Heijn surface markdowns every 15 minutes is
 
 ---
 
-## 5. Full-scale rollout and legislative backlash (2026)
+## 4. Full-scale rollout and legislative backlash (2026)
 
 ### 30 April 2026 | *The Oregonian* (syndicated by Tribune Content Agency)
 - **Whole Foods**:
