@@ -279,4 +279,4 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 - [x] Billing and API-key errors make the run fail visibly (email).
 - [x] Readable reply files built locally, not on every run (raw data about 360 MB over one year). (Changed 2026-11-30: weekly reply files `replies/<YYYY-Www>/` are now rebuilt after every run.)
 - [x] Test run of all products in all markets (2026-11-26).
-- [ ] OpenAI account: monthly budget (around $120) and auto-recharge, before the $100 credit runs out (about three weeks after launch). (see Open items)
+- [ ] OpenAI account: monthly budget (around $120) and auto-recharge
