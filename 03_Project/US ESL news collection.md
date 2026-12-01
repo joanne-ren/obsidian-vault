@@ -99,7 +99,7 @@ source: "/Users/jiayuanren/Downloads/us_esl_timeline.md"
 | Lidl US     | 2024 [Inferred] introduction; 2025-07-29 announced all 190 stores by end of summer; now fully covered                                            | DJDN; Lidl, 2025-07-29    |
 | Whole Foods | Since 2024; ~150 of 500+ stores; April 2026 first Portland store (Pearl District)                                                                | The Oregonian, 2026-04-30 |
 | Target      | Customers in some areas report ESL; company did not respond                                                                                      | The Oregonian, 2026-04-30 |
-
+Costco and Trader Joe's: have reportedly stated that they are"resisting" the trend toward adopting ESL.
 ### US penetration overall
 - 2025: about **5–10%** of US supermarkets use ESL, against about **80%** in Europe (Relex Solutions, Amanda Oren).
 
