@@ -270,7 +270,7 @@ Raw data are stored in monthly folders; tables in weekly folders, written once w
 - **sources.csv:** reply id, url, domain, title, retrieved by search, cited in answer, number of citations.
 - **mentions.csv:** reply id, market, product, order, brand (canonical), brand as coded, product name, role (recommended / negative / neutral), own label of, explicit top pick, quote, asks questions, coded by.
 
-### Pre-launch checklist (2026-11-26, historical)
+### Checklist (2026-11-26)
 - [x] Rewrite the collector for the new design; remove the pilot end date.
 - [x] cron-job.org: three jobs in local time zones, sending `mode=auto`, failure notifications on; access token limited to this repo (no expiry date).
 - [x] Time limits: per call (90 s, 2 retries) and per run (20 min).
